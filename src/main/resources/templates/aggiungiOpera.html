@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+      <meta charset="UTF-8" />
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+	  <link th:href="@{/css/styleopera.css}" rel="stylesheet">
+</head>
+<body>
+     <form th:action="@{/admin/addOpera}" th:object="${opera}" method="POST" enctype="multipart/form-data">
+	<section>
+	<h1 class="page-title">Aggiungi un'opera</h1>
+	<div class="container">
+	 <span>Titolo</span>
+     <input type="text" th:field="*{titolo}" placeholed="titolo" />
+	 <span>Data di realizzazione</span>
+     <input type="date" id="dataRealizzazione" th:field="*{dataRealizzazione}" placeholed="dataRealizzazione" />
+	 <span>Descrizione</span>
+     <input type="text" th:field="*{descrizione}" placeholed="descrizione" />
+	 <span>Scegli una collezione</span>
+     <select id="collezione" name="collezione">
+           <option th:each="collezione :${listaCollezioni}" 
+                   th:value="${collezione.id}"
+                   th:text="${collezione.nome}">
+           </option>
+     </select>
+	 <span>Scegli un'artista</span>
+      <select id="artista" name="artista">
+           <option th:each="artista :${listaArtisti}" 
+                   th:value="${artista.id}"
+                   th:text="${artista.nome}">
+           </option>
+     </select>
+     <span>Scegli immagine</span>
+     <input type="file" name="file" accept="image/*"/>
+	 <div class="botton">
+      <input type="submit" value="aggiungi"/>
+	 </div>
+	 <div class="back-container">
+       <a th:href="@{/default}" class="back-button">BACK</a>
+     </div>
+	</div>
+	</section>
+</body>
+</html>

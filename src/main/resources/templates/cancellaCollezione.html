@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+      <meta charset="UTF-8" />
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+	  <link th:href="@{/css/styleadminhome.css}" rel="stylesheet">
+</head>
+<body>
+<div class="nav-bar">
+<ul>
+ <li><a href="#">Home</a></li>
+ <li><a href="#">Artisti</a>
+ <div class="sub-menu-1">
+  <ul>
+   <li><a th:href="@{/admin/addArtista}">Aggiungi artista</a></li>
+   <li><a th:href="@{/artista}">Mostra artisti</a></li>
+  </ul>
+ </div>
+ </li>
+  <li><a href="#">Curatori</a>
+  <div class="sub-menu-1">
+  <ul>
+   <li><a th:href="@{/admin/addCuratore}">Aggiungi curatore</a></li>
+   <li><a th:href="@{/curatore}">Mostra curatori</a></li>
+  </ul>
+ </div>
+ </li>
+ <li><a href="#">Collezioni</a>
+  <div class="sub-menu-1">
+  <ul>
+   <li><a th:href="@{/admin/addCollezione}">Aggiungi collezione</a></li>
+   <li><a th:href="@{/collezione}">Mostra collezioni</a></li>
+  </ul>
+ </div>
+ </li>
+ <li class="active"><a href="#">Opere</a>
+  <div class="sub-menu-1">
+  <ul>
+   <li><a th:href="@{/admin/addOpera}">Aggiungi opera</a></li>
+   <li><a th:href="@{/opera}">Mostra opere</a></li>
+  </ul>
+ </div>
+ </li>
+</ul>
+</div>
+    <div class="banner">
+	  <div class="content">
+	      <h1>Cancella collezione</h1>
+          <p>Vuoi rimuovere la collezione <span th:text="${collezione.nome}">nome</span>?</p>
+		    <form action="#" method="POST" th:action="@{/admin/doDeleteCollezione}" th:object="${collezione}">
+          <input type="hidden" th:field="*{id}"/>
+          <button type="submit" class="delete-btn"><span></span>rimuovi</button>
+          <button type="button" class="delete-btn" onclick="window.location.href='/collezione'">
+             <span></span>
+               annulla
+          </button>
+     </form>
+	  </div>
+	</div>
+</body>
+</html>

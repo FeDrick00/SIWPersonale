@@ -1,0 +1,205 @@
+*{
+	padding:0;
+	margin:0;
+}
+
+body{
+	box-sizing:border-box;
+	font-family:sans-serif;
+}
+
+.nav-bar{
+	background:black;
+	text-align:center;
+}
+
+.nav-bar ul{
+	display:inline-flex;
+	list-style:none;
+	color:#fff;
+}
+
+.nav-bar ul li{
+	width:120px;
+	margin:15px;
+	padding:15px;
+}
+
+.nav-bar ul li a{
+	text-decoration:none;
+	color:#fff;
+}
+
+.active, .nav-bar ul li:hover{
+	background:#009688;
+	border-radius:3px;
+}
+
+.sub-menu-1{
+	display:none;
+}
+
+.nav-bar ul li:hover .sub-menu-1{
+	display: block;
+	position:absolute;
+	background:black;
+	margin-top:15px;
+	margin-left:-15px;
+}
+
+.nav-bar ul li:hover .sub-menu-1 ul{
+	display: block;
+	margin:10px;
+}
+
+.nav-bar ul li:hover .sub-menu-1 ul li{
+	width:150px;
+	padding:10px;
+	border-bottom:1px dotted #fff;
+	background:transparent;
+	border-radius:0;
+	text-align:left;
+}
+
+.nav-bar ul li:hover .sub-menu-1 ul li a:hover{
+	color:#009688;
+}
+
+.banner{
+	width:100%;
+	height:100vh;
+	background-image:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url(https://2.bp.blogspot.com/-7nPYeflcH1E/ViJzifZU_tI/AAAAAAAAP4s/MkfsM1xRmQA/s1600/louvre.jpg);
+	background-position:center;
+	background-size:cover;
+}
+
+.content{
+	width:100%;
+	position:absolute;
+	top:35%;
+	transform:traslateY(-50%);
+	text-align:center;
+	color:#fff;
+}
+
+.content h1{
+	font-size:70px;
+	margin-top:80px;
+}
+
+.content p{
+	margin: 20px auto;
+	font-weight: 100;
+	line-height:25px;
+	font-size:20px;
+}
+
+/* Stile minimal per il bottone Logout */
+button {
+    background:#009688;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #218838;   /* verde scuro al passaggio */
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.delete-btn {
+    width: 200px;
+    padding: 15px 0;
+    text-align: center;
+    margin: 20px 10px;
+    border-radius: 25px;
+    font-weight: bold;
+    border: 2px solid #009688;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Strato animato */
+.delete-btn span {
+    background: #009688;
+    height: 100%;
+    width: 0;
+    border-radius: 25px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    transition: 0.5s;
+    z-index: -1;
+}
+
+/* Hover */
+.delete-btn:hover span {
+    width: 100%;
+}
+
+.delete-btn:hover {
+    border: none;
+}
+
+.titolo-benvenuto {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 64px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #f1e9d2;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 20px;
+
+    /* Animazione */
+    opacity: 0;
+    animation: fadeSlideUp 1.5s ease-out forwards;
+}
+
+.titolo-benvenuto::after {
+    content: "";
+    width: 120px;
+    height: 2px;
+    background: #c5a047; /* oro elegante */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+}
+
+.username {
+    display: block;
+    font-size: 32px;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #c5a047;
+    letter-spacing: 2px;
+
+    opacity: 0;
+    animation: fadeSlideUp 1.5s ease-out forwards;
+    animation-delay: 0.5s; /* appare dopo il titolo */
+}
+
+/* Animazione*/
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

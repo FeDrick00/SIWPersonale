@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+      <meta charset="UTF-8" />
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+	  <link th:href="@{/css/styleeditcollezione.css}" rel="stylesheet">
+</head>
+<body>
+     <form action="#" method="POST" th:action="@{/admin/editCollezione}" th:object="${collezione}">
+	<section>
+	<h1 class="page-title">Modifica la collezione</h1>
+	<div class="container">
+	 <input type="hidden" th:field="*{id}"/>
+	 <span>Nome</span>
+     <input type="text" th:field="*{nome}" placeholed="nome" />
+	 <span>Descrizione</span>
+     <input type="text" th:field="*{descrizione}" placeholed="descrizione" />
+	 <span>Scegli un curatore</span>
+     <select id="curatore" name="curatore">
+           <option th:each="curatore :${listaCuratori}" 
+                   th:value="${curatore.matricola}"
+                   th:text="${curatore.nome}">
+           </option>
+     </select>
+	 <div class="botton">
+      <input type="submit" value="salva"/>
+	 </div>
+	 <div class="back-container">
+       <a th:href="@{/collezione}" class="back-button">annulla</a>
+     </div>
+	</div>
+	</section>
+</body>
+</html>

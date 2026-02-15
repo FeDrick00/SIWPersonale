@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+      <meta charset="UTF-8" />
+	      <link th:href="@{/css/elencocollezioni.css}" rel="stylesheet">
+</head>
+<body>
+     <h1 class="page-title">Tutti i nostri curatori</h1>
+	 <section>
+	<div class="container">
+     <ul>
+        <li th:each="curatore: ${listaCuratori}">
+		<span>Nome:</span>
+           <p th:text="${curatore.nome}">Nome</p>
+           <hr/>
+		   <span>Cognome:</span>
+           <p th:text="${curatore.cognome}">Cognome</p>
+           <hr/>
+		   <span>Data di nascita:</span>
+           <p th:text="${curatore.dataDiNascita}">data di nascita</p>
+           <hr/>
+            <span>Luogo di nascita:</span>
+           <p th:text="${curatore.luogoDiNascita}">luogo di nascita</p>
+           <hr/>
+            <span>Email:</span>
+           <p th:text="${curatore.email}">email</p>
+           <hr/> 
+           <span>Telefono:</span>
+           <p th:text="${curatore.numTelefono}">tele</p>
+           <hr/>
+           <p sec:authorize="hasAuthority('ADMIN')">
+             <a href="#" th:href="@{|/admin/editCuratore/${curatore.matricola}|}">modifica</a>
+             <a href="#" th:href="@{|/admin/deleteCuratore/${curatore.matricola}|}">cancella</a>
+           </p>
+        </li>
+     </ul>
+	 </div>
+	 </section>
+	 <div class="back-container">
+       <a th:href="@{/default}" class="back-button">BACK</a>
+     </div>
+</body>
+</html>

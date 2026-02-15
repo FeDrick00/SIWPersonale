@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+      <meta charset="UTF-8" />
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+	  <link th:href="@{/css/styleeditcuratore.css}" rel="stylesheet">
+</head>
+<body>
+     <form action="#" method="POST" th:action="@{/admin/editCuratore}" th:object="${curatore}">
+	<section>
+	<h1 class="page-title">Modifica il curatore</h1>
+	<div class="container">
+	<input type="hidden" th:field="*{matricola}"/>
+	 <span>Nome</span>
+     <input type="text" th:field="*{nome}" placeholed="nome" />
+     <span>Cognome</span>
+     <input type="text" th:field="*{cognome}" placeholed="cognome" />
+	 <span>Data di nascita</span>
+     <input type="date" id="dataDiNascita" th:field="*{dataDiNascita}" placeholed="dataDiNascita" />
+	 <span>Luogo di nascita</span>
+     <input type="text" th:field="*{luogoDiNascita}" placeholed="luogoDiNascita" />
+     <span>Email</span>
+     <input type="text" th:field="*{email}" placeholed="email" />
+     <span>Telefono</span>
+     <input type="number" th:field="*{numTelefono}" placeholed="numTelefono" />
+     <div class="botton">
+      <input type="submit" value="salva"/>
+	 </div>
+	 <div class="back-container">
+       <a th:href="@{/curatore}" class="back-button">annulla</a>
+     </div>
+	</div>
+	</section>
+</body>
+</html>

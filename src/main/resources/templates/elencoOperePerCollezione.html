@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<link th:href="@{/css/elencocollezioni.css}" rel="stylesheet">
+</head>
+
+<body>
+
+<h1 class="page-title"
+    th:if="${collezione != null}"
+    th:text="'Opere della collezione: ' + ${collezione.nome}">
+</h1>
+
+<section>
+<div class="container">
+<ul>
+
+<li th:each="opera: ${listaOpere}">
+
+    <span>Titolo:</span>
+    <p th:text="${opera.titolo}"></p>
+    <hr/>
+
+    <span>Data di realizzazione:</span>
+    <p th:text="${opera.dataRealizzazione}"></p>
+    <hr/>
+
+    <span>Descrizione:</span>
+    <p th:text="${opera.descrizione}"></p>
+    <hr/>
+
+    <span>Artista:</span>
+    <p th:text="${opera.artista.nome}"></p>
+    <hr/>
+
+    <img th:if="${opera.immagine != null}"
+         th:src="@{/images/{img}(img=${opera.immagine})}"
+         width="200"/>
+
+</li>
+
+</ul>
+</div>
+</section>
+
+<div class="back-container">
+   <a th:href="@{/collezione}" class="back-button">
+       TORNA ALLE COLLEZIONI
+   </a>
+</div>
+
+</body>
+</html>

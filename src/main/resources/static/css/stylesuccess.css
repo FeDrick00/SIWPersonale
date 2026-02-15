@@ -1,0 +1,33 @@
+*{
+	margin:0;
+	padding:0;
+	font-family: sans-serif;
+}
+
+body{
+	width:100%;
+	height:100vh;
+	background-image:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url(https://2.bp.blogspot.com/-7nPYeflcH1E/ViJzifZU_tI/AAAAAAAAP4s/MkfsM1xRmQA/s1600/louvre.jpg);
+	background-position:center;
+	background-size:cover;
+}
+
+.content{
+	width:100%;
+	position:absolute;
+	top:35%;
+	transform:traslateY(-50%);
+	text-align:center;
+	color:#fff;
+}
+
+.content h1{
+	font-size:70px;
+	margin-top:80px;
+}
+
+.content p{
+	margin: 20px auto;
+	font-weight: 100;
+	line-height:25px;
+}

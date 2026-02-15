@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home Page</title>
+    <link th:href="@{/css/stylehome.css}" rel="stylesheet">
+  </head>
+  <body>
+    <div class="banner">
+	  <div class="navbar">
+	  <img src="https://thumbs.dreamstime.com/b/simbolo-del-segno-dell-icona-di-vettore-museo-124428406.jpg" class="logo">
+	    <ul>
+		   <li><a th:href="@{/login}">Login</a></li>
+		</ul>
+	  </div>
+	  <div class="content">
+	      <h1>Il Museo</h1>
+		  <p>Il nostro museo è orgoglioso di ospitare ogni giorno milioni di visitatori. <br>Vieni a scoprire opere di altri tempi.</p>
+		  <div>
+		      <a th:href="@{/artista}"><button type="button"><span></span>Scopri i nostri artisti</button></a>
+			  <a th:href="@{/collezione}"><button type="button"><span></span>Scopri le nostre collezioni</button></a>
+		  </div>
+	  </div>
+	</div>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+      <meta charset="UTF-8" />
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+	  <link th:href="@{/css/styleeditopera.css}" rel="stylesheet">
+</head>
+<body>
+     <form action="#" method="POST" th:action="@{/admin/edit}" th:object="${opera}" enctype="multipart/form-data">
+	<section>
+	<h1 class="page-title">Modifica l'opera</h1>
+	<div class="container">
+	<input type="hidden" th:field="*{id}"/>
+	<input type="hidden" th:field="*{immagine}" />
+	 <span>Titolo</span>
+     <input type="text" th:field="*{titolo}" placeholed="titolo" />
+	 <span>Data di realizzazione</span>
+     <input type="date" id="dataRealizzazione" th:field="*{dataRealizzazione}" placeholed="dataRealizzazione" />
+	 <span>Descrizione</span>
+     <input type="text" th:field="*{descrizione}" placeholed="descrizione" />
+	 <span>Scegli una collezione</span>
+     <select id="collezione" name="collezione">
+           <option th:each="collezione :${listaCollezioni}" 
+                   th:value="${collezione.id}"
+                   th:text="${collezione.nome}">
+           </option>
+     </select>
+	 <span>Scegli un'artista</span>
+      <select id="artista" name="artista">
+           <option th:each="artista :${listaArtisti}" 
+                   th:value="${artista.id}"
+                   th:text="${artista.nome}">
+           </option>
+     </select>
+    <span>Sostituisci immagine</span>
+    <input type="file" id="file" name="file" />
+	 <div class="botton">
+      <input type="submit" value="salva"/>
+	 </div>
+	 <div class="back-container">
+       <a th:href="@{/opera}" class="back-button">annulla</a>
+     </div>
+	</div>
+	</section>
+</body>
+</html>

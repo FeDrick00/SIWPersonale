@@ -1,0 +1,135 @@
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f6f4ef;
+    color: #2b2b2b;
+}
+
+/* ===== FORM CONTAINER ===== */
+.container {
+    width: 60%;
+    margin: 60px auto;
+    background: #fff;
+    padding: 35px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+}
+
+.container span {
+    display: block;
+    font-weight: 600;
+    margin-top: 20px;
+    color: #555;
+}
+
+.container input[type="text"],
+.container input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fafafa;
+}
+
+.container input[type="text"]:focus,
+.container input[type="date"]:focus {
+    outline: none;
+    border-color: #bfa76a;
+    box-shadow: 0 0 0 3px rgba(191, 167, 106, 0.2);
+}
+
+/* ===== BUTTON ===== */
+.botton {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.botton input[type="submit"] {
+    background: linear-gradient(135deg, #7f5af0, #2cb67d);
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.botton input[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+    opacity: 0.95;
+}
+
+.botton input[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.page-title {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 42px;
+    font-weight: 700;
+    color: #2b2b2b;
+    letter-spacing: 1px;
+}
+
+/* Pulsante BACK */
+.back-button {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(135deg, #7f5af0, #2cb67d);
+  color: #ffffff;
+  padding: 12px 30px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+/* Hover */
+.back-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+  opacity: 0.95;
+}
+
+/* Active (click) */
+.back-button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.back-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+/*Sfondo*/
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-image: url("/images/sfondoformadd.png");
+  background-size: cover;        /* riempie tutta la pagina */
+  background-position: center;   /* centra l'immagine */
+  background-repeat: no-repeat;  /* niente ripetizioni */
+  background-attachment: fixed;  /* effetto elegante allo scroll */
+  min-height: 100vh;
+}
+
+/*Sfondo*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.6);
+  z-index: -1;
+}

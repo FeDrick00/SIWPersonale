@@ -1,0 +1,175 @@
+/* Reset base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*Sfondo*/
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-image: url("/images/sfondomuseominimale.png");
+  background-size: cover;        /* riempie tutta la pagina */
+  background-position: center;   /* centra l'immagine */
+  background-repeat: no-repeat;  /* niente ripetizioni */
+  background-attachment: fixed;  /* effetto elegante allo scroll */
+  min-height: 100vh;
+}
+
+/*Sfondo*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.6);
+  z-index: -1;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Contenitore principale */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Lista */
+.container ul {
+  list-style: none;
+}
+
+/* Card artista */
+.container li {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.container li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Etichette */
+.container span {
+  font-weight: 600;
+  color: #111;
+  display: block;
+  margin-top: 10px;
+}
+
+/* Valori */
+.container p {
+  margin-top: 4px;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Separatori */
+.container hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 10px 0;
+}
+
+/* Azioni */
+.container li p:last-child{
+  margin-top: 15px;
+  display: flex;
+  gap: 15px;
+}
+
+/* Link azioni */
+.container a {
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+/* Modifica */
+.container a[href*="edit"] {
+  background-color: #7f5af0;
+  color: #fff;
+}
+
+.container a[href*="edit"]:hover {
+  background-color: #6845e0;
+}
+
+/* Cancella */
+.container a[href*="delete"] {
+  background-color: #e63946;
+  color: #fff;
+}
+
+.container a[href*="delete"]:hover {
+  background-color: #c92c38;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container li {
+    padding: 16px;
+  }
+
+  .container li p:last-child {
+    flex-direction: column;
+  }
+}
+
+/* Contenitore pulsante BACK */
+.back-container {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 20px;
+}
+
+/* Pulsante BACK */
+.back-button {
+  text-decoration: none;
+  background: linear-gradient(135deg, #7f5af0, #2cb67d);
+  color: #ffffff;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+/* Hover */
+.back-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+  opacity: 0.95;
+}
+
+/* Active (click) */
+.back-button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.page-title {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 42px;
+    font-weight: 700;
+    color: #2b2b2b;
+    letter-spacing: 1px;
+}
+
+.btn-opere{
+	align-self:flex-start;
+	margin-top:10px;
+}

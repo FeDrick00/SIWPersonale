@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+      <meta charset="UTF-8" />
+	      <link th:href="@{/css/elencocollezioni.css}" rel="stylesheet">
+</head>
+<body>
+     <h1 class="page-title">Le nostre collezioni</h1>
+	 <section>
+	<div class="container">
+     <ul>
+        <li th:each="collezione: ${listaCollezioni}">
+		<span>Nome:</span>
+           <p th:text="${collezione.nome}">Nome collezione</p>
+           <hr/>
+		   <span>Descrizione:</span>
+           <p th:text="${collezione.descrizione}">Descrizione collezione</p>
+           <hr/>
+		   <span>Curatore:</span>
+           <p th:text="${collezione.curatore.nome}">curatore</p>
+           <hr/>
+           <p sec:authorize="hasAuthority('ADMIN')">
+             <a href="#" th:href="@{|/admin/editCollezione/${collezione.id}|}">modifica</a>
+             <a href="#" th:href="@{|/admin/deleteCollezione/${collezione.id}|}">cancella</a>
+           </p>
+           <p sec:authorize="hasAuthority('DEFAULT')">
+            <a th:href="@{|/collezione/${collezione.id}|}" class="btn-opere">Vedi opere</a>
+           </p>
+        </li>
+     </ul>
+	 </div>
+	 </section>
+	 <div class="back-container">
+       <a th:href="@{/default}" class="back-button">BACK</a>
+     </div>
+</body>
+</html>

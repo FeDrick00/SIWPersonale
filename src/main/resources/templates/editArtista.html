@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+      <meta charset="UTF-8" />
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+	  <link th:href="@{/css/styleeditartista.css}" rel="stylesheet">
+</head>
+<body>
+     <form action="#" method="POST" th:action="@{/admin/editArtista}" th:object="${artista}">
+	<section>
+	<h1 class="page-title">Modifica l'artista</h1>
+	<div class="container">
+	<input type="hidden" th:field="*{id}"/>
+	 <span>Nome</span>
+     <input type="text" th:field="*{nome}" placeholed="nome" />
+     <span>Cognome</span>
+     <input type="text" th:field="*{cognome}" placeholed="cognome" />
+	 <span>Data di nascita</span>
+     <input type="date" id="dataDiNascita" th:field="*{dataDiNascita}" placeholed="dataDiNascita" />
+	 <span>Luogo di nascita</span>
+     <input type="text" th:field="*{luogoDiNascita}" placeholed="luogoDiNascita" />
+     <span>Data di morte</span>
+     <input type="date" id="dataDiMorte" th:field="*{dataDiMorte}" placeholed="dataDiMorte" />
+     <span>Luogo di morte</span>
+     <input type="text" th:field="*{luogoDiMorte}" placeholed="luogoDiMorte" />
+     <span>Nazionalita</span>
+     <input type="text" th:field="*{nazionalita}" placeholed="nazionalita" />
+     <div class="botton">
+      <input type="submit" value="salva"/>
+	 </div>
+	 <div class="back-container">
+       <a th:href="@{/artista}" class="back-button">annulla</a>
+     </div>
+	</div>
+	</section>
+</body>
+</html>

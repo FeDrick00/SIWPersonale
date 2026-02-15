@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+	  <link th:href="@{/css/elencocollezioni.css}" rel="stylesheet">
+</head>
+<body>
+     <h1 class="page-title">Tutti gli artisti presenti</h1>
+	 <section>
+	<div class="container">
+     <ul>
+        <li th:each="artista: ${listaArtisti}">
+		<span>Nome:</span>
+           <p th:text="${artista.nome}">Nome artista</p>
+           <hr/>
+		   <span>Cognome:</span>
+           <p th:text="${artista.cognome}">Cognome artista</p>
+           <hr/>
+		   <span>Data di nascita:</span>
+           <p th:text="${artista.dataDiNascita}">data di nascita</p>
+           <hr/>
+            <span>Luogo di nascita:</span>
+           <p th:text="${artista.luogoDiNascita}">luogo di nascita</p>
+           <hr/>
+            <span>Data di morte:</span>
+           <p th:text="${artista.dataDiMorte}">data di morte</p>
+           <hr/> 
+           <span>Luogo di morte:</span>
+           <p th:text="${artista.luogoDiMorte}">luogo di morte</p>
+           <hr/>
+            <p sec:authorize="hasAuthority('ADMIN')">
+              <a href="#" th:href="@{|/admin/editArtista/${artista.id}|}">modifica</a>
+              <a href="#" th:href="@{|/admin/deleteArtista/${artista.id}|}">cancella</a>
+            </p>
+           <p sec:authorize="hasAuthority('DEFAULT')">
+            <a th:href="@{|/artista/${artista.id}|}" class="btn-opere">Vedi opere</a>
+           </p>
+        </li>
+     </ul>
+	 </div>
+	 </section>
+	 <div class="back-container">
+       <a th:href="@{/default}" class="back-button">BACK</a>
+     </div>
+</body>
+</html>
